@@ -5,8 +5,11 @@ import { AnimatePresence, motion } from "framer-motion";
 const MotionButton = motion.button;
 const MotionDiv = motion.div;
 
-const API_BASE =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
+const API_BASE = String(
+  import.meta.env.VITE_API_URL ?? import.meta.env.BACKEND_URL ?? ""
+)
+  .trim()
+  .replace(/\/$/, "");
 
 function normalizeApplyResponse(raw, fallbackToEmail) {
   if (!raw || typeof raw !== "object") {
@@ -97,7 +100,11 @@ export default function App() {
   const [emailPreview, setEmailPreview] = useState(null);
 
   const canSubmit = useMemo(
-    () => Boolean(jobUrl.trim()) && resume != null && !loading,
+    () =>
+      Boolean(API_BASE) &&
+      Boolean(jobUrl.trim()) &&
+      resume != null &&
+      !loading,
     [jobUrl, resume, loading]
   );
 
@@ -107,7 +114,7 @@ export default function App() {
   };
 
   const handleSubmit = async () => {
-    if (!canSubmit || !resume) return;
+    if (!canSubmit || !resume || !API_BASE) return;
 
     const sendEmailPayload = sendEmail;
 

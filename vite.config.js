@@ -5,6 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
+  /** Allow BACKEND_URL in .env alongside standard VITE_* client vars */
+  envPrefix: ['VITE_', 'BACKEND_'],
   plugins: [
     tailwindcss(),
     react(),
